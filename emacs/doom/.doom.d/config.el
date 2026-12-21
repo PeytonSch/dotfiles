@@ -195,24 +195,18 @@ Two files that would shorten to the same text keep their full paths."
      :sort nil
      :require-match t
      :lookup #'consult--lookup-candidate
-     :state (consult--file-state)
+     :state (+search-popup-file-state)
      :history 'file-name-history)))
 
 (map! :n (kbd "C-e") #'+peyton/recent-file)
-;; Show the C-e picker as a floating popup centered in the frame
-;; (like IntelliJ's Recent Files) instead of in the bottom minibuffer.
-;; The file under the cursor previews in the window behind the popup.
-;; M-P inside the picker toggles the popup off/on.
+;; Floating popups for C-e recent files and project search (SPC s p / SPC s t):
+;; results on the left, code preview on the right. See search-popup.el.
 (use-package! vertico-posframe
   :after vertico
   :config
-  (setq vertico-posframe-poshandler #'posframe-poshandler-frame-center
-        vertico-posframe-width 110
-        vertico-posframe-height 15
-        vertico-posframe-border-width 2
-        vertico-posframe-parameters '((left-fringe . 10) (right-fringe . 10)))
-  (add-to-list 'vertico-multiform-commands '(+peyton/recent-file posframe))
-  (vertico-multiform-mode 1))
+  (setq vertico-posframe-border-width 2
+        vertico-posframe-parameters '((left-fringe . 10) (right-fringe . 10))))
+(load! "search-popup")
 
 ;; (map! :n (kbd "M-RET") #'lsp-execute-code-action)
 
