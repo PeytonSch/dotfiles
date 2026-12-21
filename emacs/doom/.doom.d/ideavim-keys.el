@@ -313,7 +313,17 @@ Splits first when there is only one window (ideavim: MoveEditorToOppositeTabGrou
        :desc "Go to type declaration"   "y" #'lsp-bridge-find-type-def
        :desc "Go to implementation"     "i" #'lsp-bridge-find-impl)
       :desc "Quick documentation"       "k" #'lsp-bridge-popup-documentation)
-(map! :n "K" #'lsp-bridge-popup-documentation)
+(defun +ideavim/hover-info ()
+  "Show the error under point, or the documentation for the symbol at point.
+Press K again right after an error is shown to see the documentation too.
+Mirrors IntelliJ's ShowHoverInfo (ideavim: K)."
+  (interactive)
+  (let ((ol (and (fboundp 'lsp-bridge-diagnostic-overlay-at-point)
+                 (lsp-bridge-diagnostic-overlay-at-point))))
+    (if (and ol (not (eq last-command this-command)))
+        (lsp-bridge-diagnostic-show-tooltip ol)
+      (lsp-bridge-popup-documentation))))
+(map! :n "K" #'+ideavim/hover-info)
 
 ;;; Search
 
