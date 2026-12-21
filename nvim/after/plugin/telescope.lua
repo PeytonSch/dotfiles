@@ -1,8 +1,10 @@
 local builtin = require('telescope.builtin')
 vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = "Telescope find_files" })
-vim.keymap.set('n', '<leader>fr', builtin.resume, { desc = "Telescope resume" })
+-- moved from <leader>fr (ideavim: recent files)
+vim.keymap.set('n', '<leader>sl', builtin.resume, { desc = "Resume last search" })
 -- vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = "Telescope live_grep" })
-vim.keymap.set("n", "<leader>st", ":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>")
+vim.keymap.set("n", "<leader>st", ":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>",
+    { desc = "Search text" })
 vim.keymap.set('n', '<leader>tb', builtin.buffers, { desc = "Telescope buffers" })
 vim.keymap.set('n', '<C-f>', builtin.current_buffer_fuzzy_find, { desc = "Telescope Current Buffer Fuzzy" })
 vim.keymap.set('n', '<leader>th', builtin.help_tags, { desc = "Telescope help_tags" })

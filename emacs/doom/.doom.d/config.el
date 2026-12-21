@@ -148,9 +148,7 @@
 
 (map! :n (kbd "gd") #'lsp-bridge-find-def)
 
-(map! :leader
-      :desc "Consult flycheck"
-      "s e" #'lsp-bridge-diagnostic-list)
+;; diagnostics list moved from SPC s e (ideavim: Find in file) to SPC l I / SPC T i i, see ideavim-keys.el
 
 (map! :n (kbd "gD") #'lsp-bridge-find-references)
 
@@ -160,14 +158,8 @@
 
 ;; (map! :n (kbd "M-RET") #'lsp-execute-code-action)
 
-(after! evil
-  ;; Remove old bindings first (works even if they exist elsewhere in normal state)
-  (map! :n "C-j" nil
-        :n "C-k" nil)
-
-  ;; Bind your commands (literal keys, no [remap …])
-  (map! :n "C-j" #'goto-last-change
-        :n "C-k" #'goto-last-change-reverse))
+;; C-j / C-k (goto-last-change) gave way to ideavim pane navigation, see ideavim-keys.el.
+;; The same commands are still on g; and g, (and SPC h r).
 
 (map! :n (kbd "C-/") #'comment-dwim)
 (map! :v (kbd "C-/") #'comment-dwim)
@@ -187,7 +179,8 @@ If peek UI is active, close it; otherwise open peek."
     )
  )
 
-  (map! :n "K" #'my/lsp-bridge-peek-toggle)
+  ;; K is lsp-bridge-popup-documentation now (ideavim: ShowHoverInfo), see ideavim-keys.el
+  (map! :leader :desc "Peek definition" "g p" #'my/lsp-bridge-peek-toggle)
 )
 
 (after! lsp-bridge-peek
@@ -406,3 +399,7 @@ If a region is active, operate on that region; otherwise operate on the current 
 
 (after! vertico (require 'embark-consult nil t))
 (after! embark (setf (alist-get 'consult-location embark-exporters-alist)#'embark-consult-export-grep))
+
+
+;; Keybinds shared with IntelliJ (.ideavimrc) and Neovim. Keep this last so it wins.
+(load! "ideavim-keys")

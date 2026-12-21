@@ -57,18 +57,18 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
--- term splits
-vim.keymap.set("n", "<leader>h", function() vim.cmd "split" end, { desc = "New horizontal split" })
-vim.keymap.set("n", "<leader>v", function() vim.cmd "vsplit" end, { desc = "New vertical split" })
+-- term splits (horizontal/vertical splits moved to <leader>wh / <leader>wv, see after/plugin/ideavim.lua)
 vim.keymap.set("n", "<leader>c", function() vim.cmd "close" end, { desc = "Close split" })
 
 -- paste over and keep in buffer
 vim.keymap.set("x", "<leader>p", "\"_dP")
 
 -- copy into system clipboard
-vim.keymap.set("n", "<leader>y", "\"+y")
+-- (normal-mode <leader>y is now the ideavim "copy path" prefix: <leader>ya / <leader>yy)
 vim.keymap.set("v", "<leader>y", "\"+y")
 vim.keymap.set("n", "<leader>Y", "\"+Y")
 
 -- replace the word your cursor is over everywhere in file
-vim.keymap.set("n", "<leader>r", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+-- (moved from <leader>r, which is now the ideavim "Run" prefix)
+vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
+    { desc = "Replace word under cursor in file" })

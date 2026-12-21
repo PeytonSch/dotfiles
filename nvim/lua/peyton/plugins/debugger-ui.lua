@@ -4,7 +4,9 @@ return {
     -- stylua: ignore
     keys = {
         { "<leader>du", function() require("dapui").toggle({}) end, desc = "Dap UI" },
-        { "<leader>de", function() require("dapui").eval() end,     desc = "Eval",  mode = { "n", "v" } },
+        -- ideavim: <leader>dt activates the debug tool window, <leader>dR evaluates an expression
+        { "<leader>dt", function() require("dapui").toggle({}) end, desc = "Debug tool window" },
+        { "<leader>dR", function() require("dapui").eval() end,     desc = "Evaluate expression", mode = { "n", "v" } },
     },
     opts = {},
     config = function(_, opts)
