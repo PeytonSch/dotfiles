@@ -13,19 +13,44 @@ return {
     dependencies = {
         { "nvim-telescope/telescope.nvim" },
     },
+    -- Grapple tags stand in for IntelliJ bookmarks, so the ideavim <leader>b
+    -- "Bookmarks" group (and <leader>i / <C-t>) drive Grapple here.
     keys = {
-        { "<leader>bb", "<cmd>Grapple tag<cr>",                      desc = "Tag a file" },
-        -- { "<leader>d", "<cmd>Grapple untag<cr>",                    desc = "Untag a file" },
+        { "<leader>bb", "<cmd>Grapple toggle<cr>",                   desc = "Toggle bookmark (tag file)" },
         { "<leader>bB", "<cmd>Grapple toggle scope=global<cr>",      desc = "Tag a file globally" },
-        { "<leader>bs", "<cmd>Grapple toggle_tags<cr>",              desc = "Toggle tags menu" },
-        { "<leader>i",  "<cmd>Grapple toggle_tags<cr>",              desc = "Toggle tags menu" },
+        { "<leader>bm", "<cmd>Grapple toggle_tags<cr>",              desc = "Bookmark menu" },
+        { "<leader>bs", "<cmd>Grapple toggle_tags<cr>",              desc = "Show bookmarks" },
+        { "<leader>bt", "<cmd>Telescope grapple tags<cr>",           desc = "Bookmarks (Telescope)" },
+        { "<leader>i",  "<cmd>Grapple toggle_tags<cr>",              desc = "Show bookmarks" },
+        { "<c-t>",      "<cmd>Grapple toggle_tags<cr>",              desc = "Show bookmarks" },
         { "<leader>ti", "<cmd>Telescope grapple tags<cr>",           desc = "Grapple tags menu" },
         { "<c-g>",      "<cmd>Grapple toggle_tags scope=global<cr>", desc = "Toggle tags menu" },
+        {
+            "<leader>be",
+            function()
+                vim.ui.input({ prompt = "Bookmark name: " }, function(name)
+                    if name and name ~= "" then require("grapple").tag({ name = name }) end
+                end)
+            end,
+            desc = "Edit (name) bookmark",
+        },
+        {
+            "<leader>br",
+            function()
+                vim.ui.input({ prompt = "Bookmark name: " }, function(name)
+                    if name and name ~= "" then require("grapple").tag({ name = name }) end
+                end)
+            end,
+            desc = "Rename bookmark",
+        },
+        { "<leader>bp", "<cmd>Grapple cycle_tags prev<cr>",          desc = "Previous bookmark" },
+        { "<leader>bn", "<cmd>Grapple cycle_tags next<cr>",          desc = "Next bookmark" },
 
-        { "<leader>j",  "<cmd>Grapple select index=1<cr>",           desc = "Select first tag" },
-        { "<leader>h",  "<cmd>Grapple select index=2<cr>",           desc = "Select second tag" },
-        { "<leader>k",  "<cmd>Grapple select index=3<cr>",           desc = "Select third tag" },
-        { "<leader>l",  "<cmd>Grapple select index=4<cr>",           desc = "Select fourth tag" },
+        -- moved from <leader>j/h/k/l, which ideavim uses for cursors, history, docs and language
+        { "<leader>1",  "<cmd>Grapple select index=1<cr>",           desc = "Select first tag" },
+        { "<leader>2",  "<cmd>Grapple select index=2<cr>",           desc = "Select second tag" },
+        { "<leader>3",  "<cmd>Grapple select index=3<cr>",           desc = "Select third tag" },
+        { "<leader>4",  "<cmd>Grapple select index=4<cr>",           desc = "Select fourth tag" },
 
         { "<c-s-n>",    "<cmd>Grapple cycle_tags next<cr>",          desc = "Go to next tag" },
         { "<c-s-p>",    "<cmd>Grapple cycle_tags prev<cr>",          desc = "Go to previous tag" },

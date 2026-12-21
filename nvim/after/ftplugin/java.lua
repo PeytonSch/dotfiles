@@ -30,3 +30,7 @@ vim.keymap.set("n", "<leader>q", function() vim.lsp.buf.code_action() end, { des
 vim.keymap.set("n", "<leader>gr", function() vim.lsp.buf.references() end, { desc = "references" })
 vim.keymap.set("n", "<leader>gn", function() vim.lsp.buf.rename() end, { desc = "rename" })
 vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, { desc = "signature_help" })
+
+-- ideavim: <leader>go -> GotoSuperMethod
+vim.keymap.set("n", "<leader>go", function() require("jdtls").super_implementation() end,
+    { buffer = true, desc = "Go to super method" })
