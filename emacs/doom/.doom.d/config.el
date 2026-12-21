@@ -201,6 +201,20 @@ Two files that would shorten to the same text keep their full paths."
      :history 'file-name-history)))
 
 (map! :n (kbd "C-e") #'+peyton/recent-file)
+;; Show the C-e picker as a floating popup near the top of the frame
+;; (like IntelliJ's Recent Files) instead of in the bottom minibuffer.
+;; The file under the cursor previews in the window below the popup.
+;; M-P inside the picker toggles the popup off/on.
+(use-package! vertico-posframe
+  :after vertico
+  :config
+  (setq vertico-posframe-poshandler #'posframe-poshandler-frame-top-center
+        vertico-posframe-width 110
+        vertico-posframe-height 15
+        vertico-posframe-border-width 2
+        vertico-posframe-parameters '((left-fringe . 10) (right-fringe . 10)))
+  (add-to-list 'vertico-multiform-commands '(+peyton/recent-file posframe))
+  (vertico-multiform-mode 1))
 
 ;; (map! :n (kbd "M-RET") #'lsp-execute-code-action)
 

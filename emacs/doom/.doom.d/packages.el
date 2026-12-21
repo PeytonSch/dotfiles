@@ -60,6 +60,7 @@
 
 (package! dap-mode)
 (package! posframe)  ;; needed for dap-ui
+(package! vertico-posframe)  ;; floating C-e recent files popup
 
 (package! org-ql) ;; dynamic queries in docs
 
