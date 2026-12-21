@@ -103,11 +103,11 @@ nnoremap N Nzzzv
 inoremap jk <Esc>
 
 " regular keyboard brackets insert mode
-inoremap jj ()<Left>
-inoremap kk {}<Left>
-inoremap LL[]<Left>
-inoremap LK LL
-inoremap ii =<Right>
+" inoremap jj ()<Left>
+" inoremap kk {}<Left>
+" inoremap LL[]<Left>
+" inoremap LK LL
+" inoremap ii =<Right>
 
 " fuzzier
 map <Leader>ff <action>(com.mituuz.fuzzier.Fuzzier)
@@ -359,6 +359,15 @@ let g:WhichKeyDesc_language_generate_v = "<leader>lG Generate"
 let g:WhichKeyDesc_language_menu_v = "<leader>lt Refactoring Menu"
 
 " Bookmarks
+" Assign bookmark letter
+nmap m <Action>(ToggleBookmarkWithMnemonic)
+" Show all bookmarks
+nmap <leader>i <Action>(ShowBookmarks)
+" Show all bookmarks
+let g:WhichKeyDesc_bookmarks_popup = "<leader>i Show Bookmarks"
+" Create mnemonic bookmark (m + letter)
+let g:WhichKeyDesc_mark_mnemonic = "m<char> Set Mnemonic Bookmark"
+
 nmap <leader>bm <Action>(Bookmarks)
 nmap <leader>bs <Action>(ShowBookmarks)
 nmap <C-t> <Action>(ShowBookmarks)
@@ -369,7 +378,6 @@ nmap <leader>bp <Action>(GotoPreviousBookmark)
 nmap <leader>bn <Action>(GotoNextBookmark)
 nmap <leader>bf <Action>(ToggleBookmarkWithMnemonic)
 nmap <leader>br <Action>(EditBookmark)
-nmap <leader>i <Action>(ShowTypeBookmarks)
 let g:WhichKeyDesc_bookmarks = "<leader>b Bookmarks"
 let g:WhichKeyDesc_bookmarks_menu = "<leader>bm Bookmark Menu"
 let g:WhichKeyDesc_bookmarks_show = "<leader>bs Show Bookmarks"
@@ -381,7 +389,6 @@ let g:WhichKeyDesc_bookmarks_next = "<leader>bn Next Bookmark"
 let g:WhichKeyDesc_bookmarks_mnemonic = "<leader>bf Bookmark Create Mnemonic"
 let g:WhichKeyDesc_bookmarks_mnemonic_show = "<leader>bf Bookmark Show Mnemonic"
 let g:WhichKeyDesc_bookmarks_rename = "<leader>br Rename Bookmark"
-let g:WhichKeyDesc_bookmarks_rename = "<leader>i Type Bookmarks"
 
 " Code Navigation
 nmap <leader>gd <Action>(GotoDeclaration)
