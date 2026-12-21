@@ -15,8 +15,38 @@ param(
     [switch]$NoPull,
     [switch]$NoSync,
     [switch]$NoRestart,
-    [switch]$Open
+    [switch]$Open,
+    [Alias("h")][switch]$Help
 )
+
+$usage = @"
+update-emacs - pull the dotfiles test branch, copy the Doom config, doom sync, restart the daemon
+
+Usage: update-emacs [options]
+
+Options (PowerShell style: one dash, case-insensitive, unique prefixes work):
+  -Branch <name>     Branch to pull (default: test)
+  -NoPull            Skip git; use whatever is checked out
+  -NoSync            Skip doom sync
+  -NoRestart         Don't restart the Emacs daemon
+  -Open              Open a new Emacs frame when done
+  -DoomDir <path>    Doom config dir (default: auto-detect, e.g. ~\.doom.d)
+  -EmacsBin <path>   Emacs bin dir (default: %USERPROFILE%\Documents\emacs-30.2\bin)
+  -Help, -h, --help  Show this help
+
+Examples:
+  update-emacs                       # the normal test loop
+  update-emacs -Open                 # same, then pop a frame
+  update-emacs -Branch main          # go back to main's config
+  update-emacs -NoPull -NoRestart    # just copy + sync local edits
+  update-emacs -DoomDir C:\Users\me\.config\doom
+"@
+
+# --help / /? arrive as the first positional arg (Branch)
+if ($Help -or $Branch -in @("--help", "-help", "/?", "/h")) {
+    Write-Host $usage
+    exit 0
+}
 
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
