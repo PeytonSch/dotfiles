@@ -156,7 +156,59 @@
 
 (map! :i (kbd "C-h") #'lsp-bridge-signature-help-fetch)
 
-(map! :n (kbd "C-e") #'consult-recent-file)
+;; Recent files with long paths shortened in the middle, e.g.
+;;   ~/Code/app/node_modules/@scope/pkg/dist/esm/index.js
+;; shows as
+;;   ~/Code/…/dist/esm/index.js
+(defvar +peyton/recent-file-head 2
+  "How many leading path components to keep when shortening recent files.")
+(defvar +peyton/recent-file-tail 3
+  "How many trailing path components (including the file name) to keep.")
+
+(defun +peyton/shorten-path (path)
+  "Shorten PATH by replacing its middle directories with an ellipsis."
+  (let* ((parts (split-string path "/"))
+         (head +peyton/recent-file-head)
+         (tail +peyton/recent-file-tail))
+    (if (<= (length parts) (+ head tail 1))
+        path
+      (string-join (append (seq-take parts head)
+                           '("…")
+                           (last parts tail))
+                   "/"))))
+
+(defun +peyton/recent-file ()
+  "Like `consult-recent-file', but with long paths shortened in the middle.
+Two files that would shorten to the same text keep their full paths."
+  (interactive)
+  (require 'consult)
+  (require 'recentf)
+  (let* ((files (or (mapcar #'abbreviate-file-name (bound-and-true-p recentf-list))
+                    (user-error "No recent files")))
+         (short (mapcar #'+peyton/shorten-path files))
+         (counts (make-hash-table :test #'equal)))
+    (dolist (s short) (puthash s (1+ (gethash s counts 0)) counts))
+    (consult--read
+     (cl-mapcar (lambda (file s)
+                  (propertize (if (> (gethash s counts) 1) file s)
+                              'consult--candidate file))
+                files short)
+     :prompt "Find recent file: "
+     :sort nil
+     :require-match t
+     :lookup #'consult--lookup-candidate
+     :state (+search-popup-file-state)
+     :history 'file-name-history)))
+
+(map! :n (kbd "C-e") #'+peyton/recent-file)
+;; Floating popups for C-e recent files and project search (SPC s p / SPC s t):
+;; results on the left, code preview on the right. See search-popup.el.
+(use-package! vertico-posframe
+  :after vertico
+  :config
+  (setq vertico-posframe-border-width 2
+        vertico-posframe-parameters '((left-fringe . 10) (right-fringe . 10))))
+(load! "search-popup")
 
 ;; (map! :n (kbd "M-RET") #'lsp-execute-code-action)
 
