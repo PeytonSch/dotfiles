@@ -21,3 +21,8 @@ Create a new shortcut with /path/to/emacsclientw.exe -c -n -a ""
 
 
 I have this shortcut as doom in this dir right now. Add to path and have fun! (right now need to type doom.lnk not just doom...)
+
+
+Updating from the repo: scripts/update-emacs.cmd (or .ps1) pulls the test branch,
+copies emacs/doom/.doom.d into your Doom dir (old one saved as .doom.d.bak),
+runs doom sync and restarts the daemon. Add -Open to pop a frame afterwards.
